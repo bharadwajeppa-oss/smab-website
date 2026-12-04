@@ -1,1 +1,414 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>SMAB AI | NEXUS</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:#fff;
+ font-family:Arial,sans-serif;
+ background-image:radial-gradient(ellipse at top right,#361018,transparent 55%);
+ min-height:100vh
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+ height:70px;padding:0 20px;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid #292929;background:#090909
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:#ff2638}
+.tag{font-size:10px;color:#aaa;letter-spacing:3px}
+#userArea{display:flex;align-items:center;gap:10px}
+.smallbtn{
+ background:#191919;color:white;border:1px solid #444;
+ padding:9px 12px;border-radius:8px
+}
+main{max-width:1150px;margin:auto;padding:25px 15px}
+.hero{text-align:center;padding:22px 0}
+.hero h1{font-size:clamp(35px,8vw,60px);margin:0}
+.hero h1 span{color:#ff2638}
+.hero p{color:#aaa;line-height:1.6}
+#loginPanel{
+ max-width:430px;margin:35px auto;padding:30px;
+ background:#111;border:1px solid #333;border-radius:18px;
+ text-align:center
+}
+.google{
+ width:100%;padding:15px;border:0;border-radius:10px;
+ background:white;color:#111;font-weight:bold
+}
+#app{display:none}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:15px}
+.sidebar,.chatbox{
+ background:#101010;border:1px solid #292929;
+ border-radius:16px;overflow:hidden
+}
+.sidebar{padding:15px}
+.newchat{
+ width:100%;padding:13px;background:#ff2638;
+ color:white;border:0;border-radius:9px;font-weight:bold
+}
+.sideTitle{color:#999;font-size:12px;margin:22px 5px 10px}
+#history{display:flex;flex-direction:column;gap:7px}
+.historyItem{
+ display:flex;align-items:center;gap:5px;
+ background:#191919;border:1px solid #292929;
+ padding:9px;border-radius:8px
+}
+.openChat{
+ flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap;text-align:left;background:none;
+ border:0;color:#eee;padding:5px
+}
+.deleteChat{background:none;border:0;color:#aaa;padding:6px}
+.chatbox{min-height:550px;display:flex;flex-direction:column}
+.chatHead{padding:17px;border-bottom:1px solid #292929}
+.chatHead h2{margin:0;font-size:18px}
+.chatHead p{margin:7px 0 0;color:#999;font-size:12px}
+#messages{
+ flex:1;min-height:350px;padding:18px;
+ display:flex;flex-direction:column;gap:12px
+}
+.welcome{
+ margin:auto;text-align:center;color:#aaa;line-height:1.8
+}
+.welcome strong{color:white;font-size:23px}
+.message{
+ max-width:85%;padding:12px 14px;border-radius:12px;
+ line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere
+}
+.user{align-self:flex-end;background:#63202a}
+.assistant{align-self:flex-start;background:#202020;border:1px solid #333}
+#composer{
+ display:flex;gap:9px;padding:14px;
+ border-top:1px solid #292929
+}
+#messageInput{
+ flex:1;min-width:0;background:#191919;color:white;
+ border:1px solid #444;padding:14px;border-radius:10px;
+ outline:none
+}
+#sendBtn{
+ background:#ff2638;color:white;border:0;
+ border-radius:10px;padding:0 18px;font-weight:bold
+}
+#sendBtn:disabled{opacity:.5;cursor:not-allowed}
+.note{font-size:11px;color:#888;text-align:center;padding:0 12px 13px}
+#status{font-size:12px;color:#aaa;margin-top:12px}
+@media(max-width:700px){
+ .layout{grid-template-columns:1fr}
+ .chatbox{order:1;min-height:500px}
+ .sidebar{order:2}
+ #messages{min-height:280px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div>
+  <div class="logo">SMAB<span> AI</span></div>
+  <div class="tag">NEXUS INTELLIGENCE</div>
+ </div>
+ <div id="userArea">
+  <span id="userName" style="font-size:12px;color:#aaa"></span>
+  <button class="smallbtn" id="logoutBtn" style="display:none">Sign out</button>
+ </div>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>Meet <span>SMAB AI</span></h1>
+  <p>Your space to think, learn, explore and build what's next.</p>
+ </section>
+
+ <section id="loginPanel">
+  <h2>Welcome to SMAB AI</h2>
+  <p style="color:#aaa">Sign in with Google to access your private chats.</p>
+  <button class="google" id="loginBtn">Continue with Google</button>
+  <div id="status">Secure sign-in powered by Firebase</div>
+ </section>
+
+ <section id="app">
+  <div class="layout">
+   <aside class="sidebar">
+    <button class="newchat" id="newChatBtn">＋ New chat</button>
+    <div class="sideTitle">YOUR CHAT HISTORY</div>
+    <div id="history"></div>
+   </aside>
+
+   <section class="chatbox">
+    <div class="chatHead">
+     <h2 id="chatTitle">New conversation</h2>
+     <p>SMAB AI · Your personal workspace</p>
+    </div>
+    <div id="messages">
+     <div class="welcome">
+      <strong>Welcome to SMAB AI</strong><br>
+      Your next idea starts here.
+     </div>
+    </div>
+    <form id="composer">
+     <input id="messageInput" placeholder="Write your message..." autocomplete="off" disabled>
+     <button id="sendBtn" type="submit" disabled>Send</button>
+    </form>
+    <div class="note">
+     Chat saving is enabled. AI replies will be activated after backend connection.
+    </div>
+   </section>
+  </div>
+ </section>
+</main>
+
+<script type="module">
+import { initializeApp }
+ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+ getAuth, GoogleAuthProvider, signInWithRedirect,
+ getRedirectResult, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ getFirestore, collection, doc, addDoc, getDocs,
+ getDoc, query, orderBy, serverTimestamp, deleteDoc,
+ writeBatch, updateDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// SMAB NEXUS FIREBASE CONFIG
+const firebaseConfig = {
+ apiKey: "AIzaSyBBynPTmj2u7KzvH66bVHdk92QUbA8LYdM",
+ authDomain: "smab-nexus-6422f.firebaseapp.com",
+ projectId: "smab-nexus-6422f",
+ storageBucket: "smab-nexus-6422f.firebasestorage.app",
+ messagingSenderId: "408934915984",
+ appId: "1:408934915984:web:c8a2e63c32d167c5d41d15"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let currentChatId = null;
+
+const chatsRef = () =>
+ collection(db,"users",currentUser.uid,"chats");
+
+const messagesRef = chatId =>
+ collection(db,"users",currentUser.uid,"chats",chatId,"messages");
+
+function showStatus(message){
+ $("status").textContent = message;
+}
+
+function addMessage(text,type){
+ const welcome = document.querySelector(".welcome");
+ if(welcome) welcome.remove();
+
+ const div = document.createElement("div");
+ div.className = "message " + type;
+ div.textContent = text;
+ $("messages").appendChild(div);
+ $("messages").scrollTop = $("messages").scrollHeight;
+}
+
+function resetMessages(){
+ $("messages").innerHTML =
+ '<div class="welcome"><strong>Welcome to SMAB AI</strong><br>Your next idea starts here.</div>';
+}
+
+async function loadHistory(){
+ $("history").innerHTML = "";
+
+ const q = query(chatsRef(),orderBy("updatedAt","desc"));
+ const snapshot = await getDocs(q);
+
+ snapshot.forEach(item=>{
+  const data = item.data();
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "historyItem";
+
+  const open = document.createElement("button");
+  open.className = "openChat";
+  open.textContent = data.title || "New conversation";
+  open.onclick = () => openChat(item.id);
+
+  const del = document.createElement("button");
+  del.className = "deleteChat";
+  del.textContent = "✕";
+  del.title = "Delete chat";
+  del.onclick = () => deleteChat(item.id);
+
+  wrapper.append(open,del);
+  $("history").appendChild(wrapper);
+ });
+}
+
+async function createChat(){
+ const result = await addDoc(chatsRef(),{
+  title:"New conversation",
+  createdAt:serverTimestamp(),
+  updatedAt:serverTimestamp()
+ });
+
+ currentChatId = result.id;
+ $("chatTitle").textContent = "New conversation";
+ resetMessages();
+ await loadHistory();
+ $("messageInput").focus();
+}
+
+async function openChat(chatId){
+ currentChatId = chatId;
+ resetMessages();
+
+ const chatDoc = await getDoc(doc(
+  db,"users",currentUser.uid,"chats",chatId
+ ));
+
+ if(!chatDoc.exists()) return;
+
+ $("chatTitle").textContent = chatDoc.data().title || "Conversation";
+
+ const q = query(messagesRef(chatId),orderBy("createdAt","asc"));
+ const snapshot = await getDocs(q);
+
+ snapshot.forEach(item=>{
+  const data = item.data();
+  addMessage(data.text,data.role === "user" ? "user" : "assistant");
+ });
+}
+
+async function deleteChat(chatId){
+ if(!confirm("Delete this conversation and its saved messages?")) return;
+
+ const snapshot = await getDocs(messagesRef(chatId));
+ const batch = writeBatch(db);
+
+ snapshot.forEach(item=>batch.delete(item.ref));
+ batch.delete(doc(db,"users",currentUser.uid,"chats",chatId));
+
+ await batch.commit();
+
+ if(currentChatId === chatId){
+  currentChatId = null;
+  $("chatTitle").textContent = "New conversation";
+  resetMessages();
+ }
+ await loadHistory();
+}
+
+$("newChatBtn").onclick = async ()=>{
+ try{
+  await createChat();
+ }catch(error){
+  alert("Could not create chat: " + error.message);
+ }
+};
+
+$("composer").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ const text = $("messageInput").value.trim();
+ if(!text || !currentUser) return;
+
+ $("sendBtn").disabled = true;
+
+ try{
+  if(!currentChatId) await createChat();
+
+  const chatId = currentChatId;
+
+  await addDoc(messagesRef(chatId),{
+   text:text,
+   role:"user",
+   createdAt:serverTimestamp()
+  });
+
+  const chatDoc = await getDoc(doc(
+   db,"users",currentUser.uid,"chats",chatId
+  ));
+
+  const oldTitle = chatDoc.data()?.title || "New conversation";
+  const title = oldTitle === "New conversation"
+   ? text.slice(0,35)
+   : oldTitle;
+
+  await updateDoc(doc(
+   db,"users",currentUser.uid,"chats",chatId
+  ),{
+   title:title,
+   updatedAt:serverTimestamp()
+  });
+
+  $("messageInput").value = "";
+  addMessage(text,"user");
+
+  addMessage(
+   "Your message has been saved. The SMAB AI response engine is not connected yet. We'll activate real AI replies in the next setup stage.",
+   "assistant"
+  );
+
+  $("chatTitle").textContent = title;
+  await loadHistory();
+
+ }catch(error){
+  alert("Message could not be saved: " + error.message);
+ }
+ $("sendBtn").disabled = false;
+});
+
+$("loginBtn").onclick = async ()=>{
+ try{
+  showStatus("Opening Google sign-in...");
+  await signInWithRedirect(auth,provider);
+ }catch(error){
+  showStatus("Sign-in error: " + error.message);
+ }
+};
+
+$("logoutBtn").onclick = ()=>signOut(auth);
+
+getRedirectResult(auth).catch(error=>{
+ showStatus("Google sign-in error: " + error.message);
+});
+
+onAuthStateChanged(auth,async user=>{
+ currentUser = user;
+
+ if(user){
+  $("loginPanel").style.display = "none";
+  $("app").style.display = "block";
+  $("userName").textContent = user.displayName || user.email;
+  $("logoutBtn").style.display = "inline-block";
+  $("messageInput").disabled = false;
+  $("sendBtn").disabled = false;
+
+  try{
+   await loadHistory();
+  }catch(error){
+   showStatus("Database error: " + error.message);
+  }
+ }else{
+  $("loginPanel").style.display = "block";
+  $("app").style.display = "none";
+  $("userName").textContent = "";
+  $("logoutBtn").style.display = "none";
+  $("history").innerHTML = "";
+  currentChatId = null;
+ }
+});
+</script>
+</body>
+</html>
