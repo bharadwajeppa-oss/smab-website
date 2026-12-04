@@ -181,19 +181,17 @@ import {
  getDoc, query, orderBy, serverTimestamp, deleteDoc,
  writeBatch, updateDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
 // SMAB NEXUS FIREBASE CONFIG
-const firebaseConfig = {const firebaseConfig = {
-  apiKey: "AIzaSyBBynPTmj2u7KzvH66vBHdk92QUbA8LYdM",
-  authDomain: "smab-nexus-6422f.firebaseapp.com",
-  projectId: "smab-nexus-6422f",
-  storageBucket: "smab-nexus-6422f.firebasestorage.app",
-  messagingSenderId: "408934915984",
-  appId: "1:408934915984:web:c8a2e63c32d167c5d41d15"
-};
- 
-
 const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
