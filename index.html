@@ -62,83 +62,261 @@ h2{font-size:clamp(2rem,5vw,3.3rem);letter-spacing:-.045em;line-height:1.1;margi
 .step h3{margin:8px 0}
 .step p{color:var(--muted);font-size:.88rem}
 .cta{padding:42px;border-radius:20px;border:1px solid rgba(237,28,36,.3);background:radial-gradient(circle at 90% 10%,rgba(237,28,36,.22),transparent 45%),#111}
-footer{border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-size:.82rem}
-.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding:65px 0}.visual{min-height:300px}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.team{grid-template-columns:1fr}.steps{grid-template-columns:1fr}nav{display:none;position:absolute;top:72px;left:0;right:0;background:#101010;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.menu{display:block}nav.open{display:flex}}
-@media(max-width:440px){.grid{grid-template-columns:1fr}.cta{padding:26px}.hero{min-height:auto}}
-</style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="SMAB NEXUS — Build. Deploy. Connect. A new way to bring digital ideas to life.">
+  <title>SMAB NEXUS — Build. Deploy. Connect.</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #111214;
+      --panel-2: #17191d;
+      --red: #ed1c24;
+      --silver: #d9d9df;
+      --muted: #92949b;
+      --line: rgba(255,255,255,.11);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: #f5f5f7; background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -2;
+      background:
+        radial-gradient(ellipse at 78% 15%, rgba(237,28,36,.12), transparent 35%),
+        radial-gradient(ellipse at 15% 55%, rgba(180,185,198,.07), transparent 38%),
+        #080808;
+    }
+    .grid-bg {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .19;
+      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(8,8,8,.72); border-bottom: 1px solid var(--line);
+    }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: .13em; }
+    .brand-mark {
+      width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid rgba(237,28,36,.7);
+      color: var(--silver); font-size: 13px; transform: skew(-8deg); box-shadow: 0 0 22px rgba(237,28,36,.13);
+    }
+    .brand span:last-child { color: var(--red); }
+    .links { display: flex; align-items: center; gap: 28px; color: #b9bbc1; font-size: 13px; }
+    .links a:hover { color: white; }
+    .nav-cta, .primary, .secondary {
+      border-radius: 999px; padding: 12px 19px; font-size: 13px; font-weight: 750; cursor: pointer;
+      transition: transform .25s, box-shadow .25s, background .25s;
+    }
+    .nav-cta, .primary { background: var(--red); color: white; border: 1px solid var(--red); }
+    .nav-cta:hover, .primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(237,28,36,.25); }
+    .menu-btn { display: none; background: none; color: white; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+    .hero { min-height: 690px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 25px; padding: 70px 0 85px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #c8c9ce; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
+    .dot { width: 7px; height: 7px; background: var(--red); border-radius: 50%; box-shadow: 0 0 13px var(--red); }
+    h1 { margin: 23px 0 20px; font-size: clamp(47px, 7vw, 82px); line-height: .98; letter-spacing: -.065em; max-width: 680px; }
+    h1 .silver { color: var(--silver); }
+    h1 .red { color: var(--red); }
+    .lead { color: #a5a7af; font-size: 16px; line-height: 1.8; max-width: 520px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .secondary { border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.035); color: #eee; }
+    .secondary:hover { background: rgba(255,255,255,.1); transform: translateY(-3px); }
+    .micro { margin-top: 27px; color: #747780; font-size: 11px; letter-spacing: .08em; }
+    .visual { min-height: 470px; display: grid; place-items: center; position: relative; perspective: 900px; }
+    .orbit { position: absolute; width: min(440px, 90vw); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; transform: rotateX(68deg) rotateZ(-22deg); animation: orbit 16s linear infinite; }
+    .orbit::before { content: ""; position: absolute; width: 9px; height: 9px; top: 14%; left: 13%; border-radius: 50%; background: var(--red); box-shadow: 0 0 25px 8px rgba(237,28,36,.35); }
+    .orbit.two { width: min(350px, 74vw); transform: rotateX(68deg) rotateZ(48deg); animation-duration: 22s; animation-direction: reverse; border-color: rgba(237,28,36,.35); }
+    .orb {
+      width: clamp(190px, 27vw, 285px); aspect-ratio: 1; border-radius: 50%; position: relative;
+      background:
+        radial-gradient(circle at 29% 24%, rgba(255,255,255,.95), transparent 5%),
+        radial-gradient(circle at 32% 27%, #737781 0, #34373e 15%, #17191e 42%, #090a0c 68%);
+      box-shadow: inset -25px -25px 55px #000, inset 12px 10px 28px rgba(255,255,255,.2),
+                  0 0 55px rgba(237,28,36,.13), 0 35px 90px rgba(0,0,0,.8);
+      animation: float 5s ease-in-out infinite;
+    }
+    .orb::before {
+      content: ""; position: absolute; inset: 14%; border-radius: 50%;
+      border: 2px solid transparent; border-top-color: rgba(237,28,36,.9); border-left-color: rgba(237,28,36,.25);
+      transform: rotate(-35deg); filter: drop-shadow(0 0 8px rgba(237,28,36,.65));
+    }
+    .orb::after {
+      content: "N"; position: absolute; inset: 0; display: grid; place-items: center;
+      color: rgba(235,236,240,.88); font-size: clamp(90px, 13vw, 140px); font-weight: 300; letter-spacing: -.12em;
+      text-shadow: 0 8px 30px #000;
+    }
+    .visual-label { position: absolute; bottom: 12px; color: #777b84; font-size: 10px; letter-spacing: .25em; }
+    @keyframes float { 0%,100% { transform: translateY(0) rotateY(-12deg); } 50% { transform: translateY(-18px) rotateY(12deg); } }
+    @keyframes orbit { to { transform: rotateX(68deg) rotateZ(338deg); } }
+    section { padding: 92px 0; }
+    .section-top { max-width: 650px; margin-bottom: 38px; }
+    .section-top h2 { font-size: clamp(31px, 4vw, 48px); letter-spacing: -.045em; margin: 15px 0 12px; }
+    .section-top p { color: var(--muted); line-height: 1.8; margin: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .card {
+      padding: 27px; min-height: 220px; border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+      transition: transform .3s, border-color .3s; position: relative; overflow: hidden;
+    }
+    .card:hover { transform: translateY(-7px); border-color: rgba(237,28,36,.55); }
+    .card::after { content: ""; position: absolute; width: 140px; height: 140px; right: -65px; bottom: -75px; border-radius: 50%; background: rgba(237,28,36,.09); filter: blur(15px); }
+    .icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: var(--red); background: rgba(237,28,36,.1); font-size: 19px; }
+    .card h3 { margin: 23px 0 9px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.7; font-size: 13px; }
+    .preview { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #0d0e10; box-shadow: 0 25px 80px rgba(0,0,0,.35); }
+    .preview-bar { height: 47px; display: flex; align-items: center; gap: 7px; padding: 0 17px; border-bottom: 1px solid var(--line); color: #858892; font-size: 11px; }
+    .ball { width: 7px; height: 7px; border-radius: 50%; background: #555; }
+    .preview-body { display: grid; grid-template-columns: 170px 1fr; min-height: 270px; }
+    .side { padding: 20px 14px; border-right: 1px solid var(--line); color: #777b84; font-size: 11px; }
+    .side strong { display: block; color: #eee; margin: 3px 0 22px; letter-spacing: .12em; }
+    .side div { padding: 10px; border-radius: 7px; margin: 4px 0; }
+    .side .active { background: rgba(237,28,36,.12); color: #fff; }
+    .dash { padding: 24px; }
+    .dash h3 { margin: 0 0 5px; font-size: 20px; }
+    .dash p { color: var(--muted); font-size: 12px; margin: 0 0 20px; }
+    .project { border: 1px solid var(--line); border-radius: 12px; padding: 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+    .project small { display: block; color: #858892; margin-top: 5px; }
+    .status { color: #d8d8dd; font-size: 10px; border: 1px solid rgba(237,28,36,.4); background: rgba(237,28,36,.1); padding: 6px 9px; border-radius: 99px; white-space: nowrap; }
+    .cta { text-align: center; border: 1px solid rgba(237,28,36,.25); border-radius: 22px; padding: 55px 25px; background: radial-gradient(ellipse at 50% 120%, rgba(237,28,36,.17), transparent 65%), #101113; }
+    .cta h2 { font-size: clamp(30px, 5vw, 52px); letter-spacing: -.05em; margin: 0 0 13px; }
+    .cta p { color: var(--muted); margin: 0 auto 25px; max-width: 540px; line-height: 1.7; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0; color: #777b84; font-size: 11px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 760px) {
+      .links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 20px; flex-direction: column; align-items: flex-start; background: #0b0b0c; border-bottom: 1px solid var(--line); }
+      .links.open { display: flex; }
+      .menu-btn { display: block; }
+      .nav-cta { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 65px 0 45px; min-height: auto; }
+      .visual { min-height: 360px; }
+      .cards { grid-template-columns: 1fr; }
+      .preview-body { grid-template-columns: 1fr; }
+      .side { display: none; }
+      section { padding: 68px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="logo" href="#home">SM<span>A</span>B</a>
-<button class="menu" id="menu" aria-label="Toggle navigation">☰</button>
-<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#team">Leadership</a><a href="#work">How We Work</a><a href="#join">Join Us</a></nav>
-</div></header>
-<main>
-<section class="wrap hero" id="home">
-<div><div class="eyebrow">Ideas into digital experiences</div><h1>BUILD<br>WHAT'S <span>NEXT.</span></h1>
-<p class="lead">SMAB is an online-first startup concept bringing together technology, creativity and collaboration to build useful digital solutions.</p>
-<div class="actions"><a class="btn primary" href="#services">Explore our services ↗</a><a class="btn" href="#about">Discover SMAB</a></div>
-</div>
-<div class="visual"><div class="orb"></div><div class="float">THINK • CREATE • BUILD</div></div>
-</section>
-<section id="about"><div class="wrap about">
-<div><div class="eyebrow">Who we are</div><h2>Small team.<br><span style="color:var(--red)">Big ambition.</span></h2><p class="sub">We're building SMAB around curiosity, practical learning and teamwork. Our goal is to help people and businesses explore digital ideas and turn them into thoughtful projects.</p></div>
-<div class="about-panel"><div class="big">SM<span>A</span>B</div><p class="sub" style="margin:12px 0 18px">An online-first, multi-service startup in development.</p><span class="pill">Technology</span><span class="pill">Creativity</span><span class="pill">Collaboration</span><span class="pill">Learning</span></div>
-</div></section>
-<section id="services"><div class="wrap"><div class="section-head"><div class="eyebrow">What we're building</div><h2>Our service areas</h2><p class="sub">Our initial areas of focus. Services will be offered as the team builds the skills and project experience to deliver them reliably.</p></div>
-<div class="grid">
-<article class="card"><div class="symbol">⌘</div><h3>Web Development</h3><p>Responsive websites, landing pages and digital experiences.</p></article>
-<article class="card"><div class="symbol">✦</div><h3>Design & Branding</h3><p>Visual identities, graphics and creative brand materials.</p></article>
-<article class="card"><div class="symbol">◎</div><h3>Digital Ideas</h3><p>Research, brainstorming and early-stage digital concepts.</p></article>
-<article class="card"><div class="symbol">▣</div><h3>Technical Support</h3><p>Basic website guidance and digital project assistance.</p></article>
-</div></div></section>
-
-<section id="vision">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Our vision</div>
-      <h2>Building What's Next</h2>
-      <p class="sub">SMAB aims to grow into a multi-industry brand by creating meaningful solutions, exploring new ideas and building technology-driven experiences. We believe in starting small, learning continuously and growing together.</p>
+  <div class="grid-bg"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="SMAB NEXUS home"><span class="brand-mark">SN</span><span>SMAB <span>NEXUS</span></span></a>
+      <nav class="links" id="navLinks">
+        <a href="#vision">Vision</a><a href="#features">Explore</a><a href="#preview">Platform</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#preview">Explore concept ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
     </div>
-  </div>
-</section>
-<section id="team"><div class="wrap"><div class="section-head"><div class="eyebrow">The people behind SMAB</div><h2>Leadership team</h2><p class="sub">Our founding team is focused on building the company together, with clear responsibilities and shared accountability.</p></div>
-<div class="team">
-<article class="person"><div class="avatar">EBR</div><h3>E. BHARADWAJ REDDY</h3><div class="role">Founder</div><p>Guides the vision, long-term direction and overall strategy of SMAB.</p></article>
+  </header>
 
-<article class="person"><div class="avatar">NS</div><h3>NISHANTH SAI</h3><div class="role">Co-founder & CEO</div><p>Coordinates day-to-day execution, team alignment and operational progress.</p></article>
-<article class="person"><div class="avatar">RC</div><h3>Raghu Charan</h3><div class="role">Co-founder</div><p>Supports business development, collaboration and team coordination.</p></article>
-</div></div></section>
-<section id="work"><div class="wrap"><div class="section-head"><div class="eyebrow">Our approach</div><h2>From idea to impact</h2><p class="sub">A simple process helps us stay organised and deliver work thoughtfully.</p></div>
-<div class="steps"><div class="step"><b>01</b><h3>Understand</h3><p>Listen, research the need and define the project clearly.</p></div><div class="step"><b>02</b><h3>Create</h3><p>Plan, design and build with the right team members.</p></div><div class="step"><b>03</b><h3>Improve</h3><p>Review, test, learn from feedback and refine the result.</p></div></div></div></section>
-<section id="join"><div class="wrap"><div class="cta"><div class="eyebrow">Grow with us</div><h2>Have an idea?<br>Build it with SMAB.</h2><p class="sub" style="max-width:620px;margin:12px 0 22px">We're interested in connecting with curious, creative and motivated people who want to learn, collaborate and contribute to future projects.</p><a class="btn primary" href="#contact">Explore joining SMAB ↗</a></div></div></section>
-<section id="contact"><div class="wrap"><div class="section-head"><div class="eyebrow">Get in touch</div><h2>Let's start a conversation.</h2><p class="sub">For collaboration or joining enquiries, connect with the SMAB team through the official channel where you found this website. Official contact details will be added here when ready.</p></div></div></section>
-</main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> SMAB. All rights reserved.</span><span>Think Big. Build Smart. Grow Together.</span></div></footer>
-<script>
-const menu=document.getElementById('menu'),nav=document.getElementById('nav');
-menu.addEventListener('click',()=>nav.classList.toggle('open'));
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-document.getElementById('year').textContent=new Date().getFullYear();
-</script>
- 
-<section id="smab-contact" style="padding:70px 20px;text-align:center;background:radial-gradient(circle at center,rgba(237,28,36,.15),transparent 60%),#080808;">
-  <div style="max-width:700px;margin:auto;padding:35px;border:1px solid rgba(237,28,36,.35);border-radius:20px;background:linear-gradient(145deg,#171717,#0b0b0b);">
-    <div style="color:#ff666b;letter-spacing:3px;font-size:12px;font-weight:bold;">GET IN TOUCH</div>
-    <h2 style="font-size:32px;margin:15px 0;">Contact <span style="color:#ed1c24;">SMAB</span></h2>
-    <p style="color:#a5a5ad;margin-bottom:25px;">Have an idea? Let's build together!</p>
-    <a href="mailto:smab.official016@gmail.com" style="display:inline-block;background:linear-gradient(135deg,#ff343b,#b90008);padding:14px 25px;border-radius:9px;color:white;font-weight:bold;text-decoration:none;box-shadow:0 10px 30px rgba(237,28,36,.25);">
-      Email Our Team ↗
-    </a>
-  </div>
-</section>
+  <main id="home">
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> A new digital frontier</div>
+        <h1><span class="silver">BUILD.</span><br><span class="red">DEPLOY.</span><br><span class="silver">CONNECT.</span></h1>
+        <p class="lead">A space for bold ideas to become digital experiences. Discover the vision behind SMAB NEXUS — a platform concept built around simplicity, creativity and what's next.</p>
+        <div class="actions">
+          <a class="primary" href="#vision">Discover NEXUS ↗</a>
+          <a class="secondary" href="#features">Explore features</a>
+        </div>
+        <div class="micro">INDEPENDENT THINKING · CREATIVE BUILDING · CONTINUOUS LEARNING</div>
+      </div>
+      <div class="visual" aria-label="Animated 3D-inspired NEXUS sphere">
+        <div class="orbit"></div><div class="orbit two"></div><div class="orb"></div>
+        <div class="visual-label">SMAB NEXUS / 001</div>
+      </div>
+    </div>
 
-  <h2>Contact SMAB</h2>
-  <p>Have an idea? Let's build together!</p>
-  <a href="mailto:smab.official016@gmail.com">
-    Email SMAB
-  </a>
-</section>
+    <section id="vision">
+      <div class="wrap">
+        <div class="section-top reveal">
+          <div class="eyebrow"><span class="dot"></span> The vision</div>
+          <h2>Ideas deserve a place to <span class="red">launch.</span></h2>
+          <p>SMAB NEXUS is our vision for making the journey from an idea to an online experience feel clear and accessible. We are starting with a concept and learning by building, one step at a time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-top reveal">
+          <div class="eyebrow"><span class="dot"></span> Explore the concept</div>
+          <h2>Made for the next <span class="red">move.</span></h2>
+          <p>These are the building blocks we want to explore as the NEXUS project develops.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal"><div class="icon">⌘</div><h3>Build with freedom</h3><p>A simple space to organise projects and turn creative ideas into working websites.</p></article>
+          <article class="card reveal"><div class="icon">↗</div><h3>Deploy with clarity</h3><p>A clear publishing workflow that helps creators understand each step of a launch.</p></article>
+          <article class="card reveal"><div class="icon">◎</div><h3>Stay connected</h3><p>Keep project details, useful tools and future possibilities together in one place.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="wrap">
+        <div class="section-top reveal">
+          <div class="eyebrow"><span class="dot"></span> Platform preview</div>
+          <h2>A first look at the <span class="red">workspace.</span></h2>
+          <p>This is a visual prototype of a future dashboard. It is not connected to real accounts, uploads or hosting yet.</p>
+        </div>
+        <div class="preview reveal">
+          <div class="preview-bar"><span class="ball"></span><span class="ball"></span><span class="ball"></span><span style="margin-left:10px">nexus.smab / workspace concept</span></div>
+          <div class="preview-body">
+            <aside class="side"><strong>SMAB NEXUS</strong><div class="active">▦ Overview</div><div>◫ Projects</div><div>⇧ Deployments</div><div>⚙ Settings</div></aside>
+            <div class="dash"><h3>Workspace overview</h3><p>Your ideas, organised in one place.</p>
+              <div class="project"><div><b>my-first-website</b><small>Website project · Demo preview</small></div><span class="status">CONCEPT</span></div>
+              <div class="project"><div><b>next-big-idea</b><small>New project · Not deployed</small></div><span class="status">IN PROGRESS</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="cta reveal">
+          <div class="eyebrow"><span class="dot"></span> The journey starts here</div>
+          <h2>Think beyond. <span class="red">Build what's next.</span></h2>
+          <p>SMAB NEXUS is an early-stage concept. Follow the journey as we learn, experiment and shape the platform step by step.</p>
+          <a class="primary" href="mailto:smab.official016@gmail.com?subject=SMAB%20NEXUS">Contact SMAB ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© 2026 SMAB NEXUS. A SMAB project.</span><span>BUILD. DEPLOY. CONNECT.</span></div></footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
