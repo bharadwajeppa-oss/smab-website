@@ -369,14 +369,16 @@ $("composer").addEventListener("submit",async event=>{
 });
 
 $("loginBtn").onclick = async ()=>{
- try{
-  showStatus("Opening Google sign-in...");
-  await signInWithRedirect(auth,provider);
- }catch(error){
-  showStatus("Sign-in error: " + error.message);
- }
+  try {
+    $("loginBtn").disabled = true;
+    showStatus("Connecting to Google...");
+    await signInWithRedirect(auth, provider);
+  } catch(error) {
+    $("loginBtn").disabled = false;
+    showStatus(error.code + ": " + error.message);
+    console.error(error);
+  }
 };
-
 $("logoutBtn").onclick = ()=>signOut(auth);
 
 getRedirectResult(auth).catch(error=>{
