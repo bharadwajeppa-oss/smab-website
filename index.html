@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#05060a">
-<meta name="description" content="SMAB NEXUS — Build Beyond. Explore a new digital frontier.">
+<meta name="description" content="SMAB NEXUS — Build Beyond. Explore the SMAB digital ecosystem.">
 <title>SMAB NEXUS — Build Beyond</title>
 
 <style>
@@ -21,11 +21,9 @@
 html{scroll-behavior:smooth}
 body{
  margin:0;background:var(--bg);color:white;
- font-family:Arial,Helvetica,sans-serif;
- overflow-x:hidden;
+ font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
-button{font:inherit}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-4;pointer-events:none}
 .bgglow{
  position:fixed;inset:-15%;z-index:-3;pointer-events:none;
@@ -52,8 +50,8 @@ header{
 }
 .logo{font-size:16px;font-weight:950;letter-spacing:.16em}
 .logo span{color:var(--red)}
-nav{display:flex;gap:27px}
-nav a{font-size:10px;letter-spacing:.17em;color:#c4c9d6}
+nav{display:flex;gap:23px}
+nav a{font-size:10px;letter-spacing:.13em;color:#c4c9d6}
 nav a:hover{color:var(--cyan)}
 .menu{
  display:none;background:#ffffff0b;border:1px solid #ffffff35;
@@ -64,15 +62,8 @@ nav a:hover{color:var(--cyan)}
  display:grid;place-items:center;text-align:center;
  position:relative;overflow:hidden;
 }
-.hero:after{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(90deg,#05060a55,transparent 50%,#05060a55);
-}
 .hero-inner{position:relative;z-index:3;width:min(1150px,100%)}
-.eyebrow{
- color:var(--cyan);font-size:10px;letter-spacing:.42em;
- text-transform:uppercase;
-}
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:.42em}
 h1{
  margin:22px 0 15px;font-weight:1000;
  font-size:clamp(55px,12vw,145px);
@@ -109,76 +100,46 @@ h1 .second{
 .watermark.w2{top:76%;animation-direction:reverse;font-size:clamp(40px,8vw,100px)}
 @keyframes marquee{to{transform:translateX(-45%)}}
 
-/* 3D NEXUS CORE */
+/* 3D CORE */
 .core-wrap{
- width:min(390px,75vw);aspect-ratio:1;
- margin:30px auto 12px;position:relative;
- display:grid;place-items:center;perspective:900px;
+ width:min(340px,70vw);aspect-ratio:1;margin:26px auto 10px;
+ position:relative;display:grid;place-items:center;perspective:900px;
 }
 .core{
  width:46%;aspect-ratio:1;position:relative;
  transform-style:preserve-3d;
- animation:corefloat 5s ease-in-out infinite;
+ animation:coreSpin 14s linear infinite;
 }
 .core-face{
  position:absolute;inset:0;border:2px solid #ffffff8a;
  background:linear-gradient(145deg,#ff26384c,#10121c 50%,#69e7ff40);
  box-shadow:inset 0 0 30px #ffffff15,0 0 45px #ff26382c;
- display:grid;place-items:center;
- font-size:clamp(25px,6vw,48px);font-weight:1000;
- letter-spacing:-.1em;
+ display:grid;place-items:center;font-size:35px;font-weight:1000;
  backface-visibility:visible;
 }
-.core-face.front{transform:translateZ(45px)}
-.core-face.back{transform:rotateY(180deg) translateZ(45px)}
-.core-face.right{transform:rotateY(90deg) translateZ(45px)}
-.core-face.left{transform:rotateY(-90deg) translateZ(45px)}
-.core-face.top{transform:rotateX(90deg) translateZ(45px)}
-.core-face.bottom{transform:rotateX(-90deg) translateZ(45px)}
-.core{animation:coreSpin 14s linear infinite,corefloat 5s ease-in-out infinite}
+.core-face.front{transform:translateZ(40px)}
+.core-face.back{transform:rotateY(180deg) translateZ(40px)}
+.core-face.right{transform:rotateY(90deg) translateZ(40px)}
+.core-face.left{transform:rotateY(-90deg) translateZ(40px)}
+.core-face.top{transform:rotateX(90deg) translateZ(40px)}
+.core-face.bottom{transform:rotateX(-90deg) translateZ(40px)}
 @keyframes coreSpin{to{transform:rotateX(360deg) rotateY(360deg)}}
-@keyframes corefloat{50%{translate:0 -10px}}
 .ring{
- position:absolute;width:100%;height:36%;
- border:1px solid #ff263899;border-radius:50%;
- transform:rotateX(70deg);
- box-shadow:0 0 20px #ff263833;
- animation:ringSpin 9s linear infinite;
+ position:absolute;width:100%;height:36%;border:1px solid #ff263899;
+ border-radius:50%;transform:rotateX(70deg);animation:ringSpin 9s linear infinite;
 }
 .ring.r2{width:115%;height:48%;border-color:#69e7ff99;animation-duration:13s;animation-direction:reverse}
 .ring.r3{width:130%;height:60%;border-color:#9b7bff88;animation-duration:18s}
 @keyframes ringSpin{to{rotate:360deg}}
-.core-label{
- position:absolute;bottom:0;font-size:9px;letter-spacing:.4em;
- color:#aeb5c9;
-}
+.core-label{position:absolute;bottom:0;font-size:9px;letter-spacing:.4em;color:#aeb5c9}
 .scrollhint{position:absolute;bottom:16px;font-size:9px;letter-spacing:.3em;color:#8b91a1}
 
-section{padding:72px 5%;position:relative}
+section{padding:72px 5%;position:relative;scroll-margin-top:75px}
 .inner{width:min(1120px,100%);margin:auto}
 .kicker{font-size:10px;letter-spacing:.35em;color:var(--red)}
 h2{font-size:clamp(34px,6vw,65px);letter-spacing:-.06em;margin:12px 0 16px}
 .copy{max-width:720px;color:var(--muted);line-height:1.85;font-size:14px}
-.features{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:14px;margin-top:30px;
-}
-.card{
- position:relative;min-height:195px;padding:25px;
- border:1px solid #ffffff22;
- background:linear-gradient(145deg,#ffffff12,#ffffff03);
- overflow:hidden;transition:transform .3s,border-color .3s;
- transform-style:preserve-3d;
-}
-.card:before{
- content:"";position:absolute;width:180px;height:180px;
- border-radius:50%;background:radial-gradient(circle,#ff26384c,transparent 70%);
- top:-70px;right:-60px;pointer-events:none;
-}
-.card:hover{transform:translateY(-7px) rotateX(2deg);border-color:#ff2638a0}
-.card .num{font-size:10px;color:var(--cyan);letter-spacing:.2em}
-.card h3{font-size:21px;margin:25px 0 9px}
-.card p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+
 .marquee-band{
  overflow:hidden;border-block:1px solid #ffffff20;
  padding:20px 0;background:#ffffff06;
@@ -190,6 +151,85 @@ h2{font-size:clamp(34px,6vw,65px);letter-spacing:-.06em;margin:12px 0 16px}
  padding-right:35px;white-space:nowrap;
 }
 .marquee-track em{font-style:normal;color:var(--red);-webkit-text-stroke:0}
+
+/* ECOSYSTEM */
+.ecosystem-intro{
+ display:flex;justify-content:space-between;align-items:end;
+ gap:25px;flex-wrap:wrap;
+}
+.ecosystem-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:17px;margin-top:35px;
+}
+.eco-card{
+ --accent:var(--red);
+ min-height:340px;padding:25px;position:relative;
+ overflow:hidden;isolation:isolate;
+ border:1px solid #ffffff24;
+ background:linear-gradient(145deg,#ffffff13,#11121b 65%,#080910);
+ transform-style:preserve-3d;
+ transition:transform .35s,border-color .35s,box-shadow .35s;
+}
+.eco-card.ai{--accent:var(--red)}
+.eco-card.tools{--accent:var(--cyan)}
+.eco-card.cloud{--accent:var(--violet)}
+.eco-card:before{
+ content:"";position:absolute;z-index:-1;
+ width:230px;height:230px;border-radius:50%;
+ background:var(--accent);opacity:.12;filter:blur(65px);
+ top:-85px;right:-85px;
+}
+.eco-card:hover{
+ transform:translateY(-9px) rotateX(2deg);
+ border-color:var(--accent);
+ box-shadow:0 20px 55px #0009,0 0 24px color-mix(in srgb,var(--accent) 20%,transparent);
+}
+.eco-top{display:flex;justify-content:space-between;align-items:center}
+.eco-number{font-size:10px;letter-spacing:.2em;color:var(--accent)}
+.eco-status{
+ font-size:8px;letter-spacing:.12em;padding:7px 9px;
+ border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);
+ color:var(--accent);
+}
+.eco-symbol{
+ width:100px;height:100px;margin:30px auto 23px;
+ display:grid;place-items:center;position:relative;
+ border:1px solid color-mix(in srgb,var(--accent) 65%,transparent);
+ background:linear-gradient(135deg,#ffffff16,#ffffff02);
+ box-shadow:inset 0 0 25px color-mix(in srgb,var(--accent) 15%,transparent),0 0 30px #0008;
+ transform:rotate(-8deg);
+}
+.eco-symbol span{
+ color:var(--accent);font-size:39px;font-weight:900;
+ transform:rotate(8deg);text-shadow:0 0 25px var(--accent);
+}
+.eco-card h3{font-size:25px;letter-spacing:-.04em;margin:0 0 12px}
+.eco-card p{color:var(--muted);font-size:12px;line-height:1.8;min-height:65px}
+.eco-link{
+ display:inline-flex;align-items:center;gap:9px;
+ color:white;font-size:9px;letter-spacing:.16em;
+ border-bottom:1px solid var(--accent);padding:9px 0;
+ margin-top:10px;
+}
+.eco-link:hover{color:var(--accent)}
+.eco-footnote{
+ margin-top:20px;color:#82899a;font-size:10px;line-height:1.8;
+}
+
+/* VISION CARDS */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.card{
+ position:relative;min-height:185px;padding:25px;
+ border:1px solid #ffffff22;
+ background:linear-gradient(145deg,#ffffff12,#ffffff03);
+ overflow:hidden;transition:transform .3s,border-color .3s;
+}
+.card:hover{transform:translateY(-7px);border-color:#ff2638a0}
+.card .num{font-size:10px;color:var(--cyan);letter-spacing:.2em}
+.card h3{font-size:21px;margin:25px 0 9px}
+.card p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+
+/* PLATFORM */
 .platform{
  border:1px solid #ffffff28;
  background:linear-gradient(135deg,#191b2a,#080910);
@@ -206,6 +246,7 @@ h2{font-size:clamp(34px,6vw,65px);letter-spacing:-.06em;margin:12px 0 16px}
 .tile small{color:#9299aa;font-size:9px;letter-spacing:.15em}
 .tile b{display:block;margin-top:12px;font-size:18px}
 .status{color:var(--cyan)!important}
+
 .contact{
  text-align:center;padding:80px 20px;
  background:radial-gradient(ellipse at 50% 100%,#ff26382b,transparent 65%);
@@ -215,15 +256,22 @@ footer{padding:22px 5%;border-top:1px solid #ffffff20;color:#81889a;font-size:9p
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
 .reveal.show{opacity:1;transform:none}
 
+@media(max-width:850px){
+ .ecosystem-grid{grid-template-columns:1fr 1fr}
+}
 @media(max-width:700px){
  .nav{height:62px}
- nav{display:none;position:absolute;top:62px;left:0;width:100%;padding:18px 5%;background:#080910;flex-direction:column;gap:20px}
+ nav{
+  display:none;position:absolute;top:62px;left:0;width:100%;
+  padding:18px 5%;background:#080910;flex-direction:column;gap:20px;
+ }
  .nav.open nav{display:flex}
  .menu{display:block}
  .hero{min-height:100svh;padding-top:90px}
- .core-wrap{width:min(300px,70vw);margin:24px auto}
- .features{grid-template-columns:1fr;gap:11px}
- .card{min-height:155px;padding:22px}
+ .core-wrap{width:min(280px,68vw);margin:24px auto}
+ .ecosystem-grid,.features{grid-template-columns:1fr;gap:12px}
+ .eco-card{min-height:310px}
+ .card{min-height:150px}
  .dashgrid{grid-template-columns:1fr}
  section{padding:58px 5%}
  .platform{padding:17px}
@@ -245,8 +293,9 @@ footer{padding:22px 5%;border-top:1px solid #ffffff20;color:#81889a;font-size:9p
  <div class="nav" id="nav">
   <a class="logo" href="#home">SMAB<span>.</span></a>
   <nav>
+   <a href="#home">HOME</a>
    <a href="#vision">VISION</a>
-   <a href="#capabilities">CAPABILITIES</a>
+   <a href="#ecosystem">ECOSYSTEM</a>
    <a href="#platform">PLATFORM</a>
    <a href="#contact">CONTACT</a>
   </nav>
@@ -263,14 +312,13 @@ footer{padding:22px 5%;border-top:1px solid #ffffff20;color:#81889a;font-size:9p
   <div class="eyebrow">THE NEXT DIGITAL FRONTIER</div>
   <h1><span class="first">SMAB</span><span class="second">NEXUS</span></h1>
   <div class="tagline">BUILD. DEPLOY. CONNECT.</div>
-  <p class="desc">A new universe for digital ideas. Explore the vision of a platform designed to help creators build, launch and move forward.</p>
-
+  <p class="desc">A new universe for digital ideas. Explore a connected vision for AI, digital tools, cloud technology and what's next.</p>
   <div class="actions">
-   <a class="btn primary" href="#platform">ENTER THE NEXUS ↗</a>
-   <a class="btn" href="#vision">EXPLORE VISION</a>
+   <a class="btn primary" href="#ecosystem">EXPLORE ECOSYSTEM ↗</a>
+   <a class="btn" href="#vision">OUR VISION</a>
   </div>
 
-  <div class="core-wrap" aria-label="Animated 3D Nexus cube">
+  <div class="core-wrap">
    <div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
    <div class="core">
     <div class="core-face front">SN</div>
@@ -297,35 +345,55 @@ footer{padding:22px 5%;border-top:1px solid #ffffff20;color:#81889a;font-size:9p
  <div class="inner reveal">
   <div class="kicker">01 / THE VISION</div>
   <h2>Ideas move<br>the future.</h2>
-  <p class="copy">SMAB NEXUS is our early-stage vision for a connected digital platform. We are starting with a bold identity and a working website concept, then learning and building the real tools step by step.</p>
+  <p class="copy">SMAB NEXUS is our early-stage vision for a connected digital ecosystem. We are starting with a bold identity and a working website concept, then learning and building the real tools step by step.</p>
  </div>
 </section>
 
-<section id="capabilities">
+<section id="ecosystem">
  <div class="inner">
-  <div class="reveal">
-   <div class="kicker">02 / WHAT WE'RE EXPLORING</div>
-   <h2>One vision.<br>Many possibilities.</h2>
-   <p class="copy">The direction of NEXUS is shaped around three simple ideas.</p>
+  <div class="ecosystem-intro reveal">
+   <div>
+    <div class="kicker">02 / THE SMAB ECOSYSTEM</div>
+    <h2>One universe.<br>Multiple possibilities.</h2>
+    <p class="copy">Discover the divisions shaping the SMAB NEXUS vision.</p>
+   </div>
   </div>
 
-  <div class="features">
-   <article class="card reveal">
-    <div class="num">01 — CREATE</div>
-    <h3>Build freely</h3>
-    <p>A focused workspace for turning creative ideas into digital projects.</p>
+  <div class="ecosystem-grid">
+   <article class="eco-card ai reveal">
+    <div class="eco-top">
+     <span class="eco-number">DIVISION / 001</span>
+     <span class="eco-status">IN DEVELOPMENT</span>
+    </div>
+    <div class="eco-symbol"><span>AI</span></div>
+    <h3>SMAB AI</h3>
+    <p>An intelligent assistant concept for ideas, writing, learning, creativity and digital projects.</p>
+    <a class="eco-link" href="#contact">EXPLORE SMAB AI <span>↗</span></a>
    </article>
-   <article class="card reveal">
-    <div class="num">02 — LAUNCH</div>
-    <h3>Deploy clearly</h3>
-    <p>A guided path toward publishing websites and sharing them with the world.</p>
+
+   <article class="eco-card tools reveal">
+    <div class="eco-top">
+     <span class="eco-number">DIVISION / 002</span>
+     <span class="eco-status">IN DEVELOPMENT</span>
+    </div>
+    <div class="eco-symbol"><span>⌘</span></div>
+    <h3>SMAB TOOLS</h3>
+    <p>A collection of useful digital utilities, productivity features, text tools and developer helpers.</p>
+    <a class="eco-link" href="#contact">EXPLORE SMAB TOOLS <span>↗</span></a>
    </article>
-   <article class="card reveal">
-    <div class="num">03 — GROW</div>
-    <h3>Connect everything</h3>
-    <p>Bring projects, tools and future possibilities into one evolving place.</p>
+
+   <article class="eco-card cloud reveal">
+    <div class="eco-top">
+     <span class="eco-number">DIVISION / 003</span>
+     <span class="eco-status">FUTURE CONCEPT</span>
+    </div>
+    <div class="eco-symbol"><span>☁</span></div>
+    <h3>SMAB CLOUD</h3>
+    <p>A future platform direction for website hosting, project deployment and online infrastructure.</p>
+    <a class="eco-link" href="#contact">EXPLORE SMAB CLOUD <span>↗</span></a>
    </article>
   </div>
+  <p class="eco-footnote">These divisions are part of the SMAB roadmap. Their actual services and features are not yet connected or available.</p>
  </div>
 </section>
 
@@ -340,7 +408,7 @@ footer{padding:22px 5%;border-top:1px solid #ffffff20;color:#81889a;font-size:9p
  <div class="inner reveal">
   <div class="kicker">03 / PLATFORM PREVIEW</div>
   <h2>The beginning<br>of something bigger.</h2>
-  <p class="copy">This is a visual preview of the SMAB NEXUS direction. Real accounts, project uploads and hosting services are not connected yet.</p>
+  <p class="copy">A preview of the SMAB NEXUS direction. Real accounts, project uploads, AI services, tools and cloud hosting are not connected yet.</p>
 
   <div class="platform" style="margin-top:28px">
    <div class="dashhead">
@@ -348,9 +416,9 @@ footer{padding:22px 5%;border-top:1px solid #ffffff20;color:#81889a;font-size:9p
     <span class="live">● CONCEPT PREVIEW</span>
    </div>
    <div class="dashgrid">
-    <div class="tile"><small>WORKSPACE</small><b>CREATE</b></div>
-    <div class="tile"><small>PROJECTS</small><b>BUILD</b></div>
-    <div class="tile"><small>DEPLOYMENT</small><b class="status">COMING NEXT</b></div>
+    <div class="tile"><small>AI DIVISION</small><b>SMAB AI</b></div>
+    <div class="tile"><small>TOOLS DIVISION</small><b>SMAB TOOLS</b></div>
+    <div class="tile"><small>CLOUD DIVISION</small><b class="status">FUTURE CONCEPT</b></div>
    </div>
   </div>
  </div>
@@ -378,7 +446,9 @@ footer{padding:22px 5%;border-top:1px solid #ffffff20;color:#81889a;font-size:9p
 const menu=document.getElementById("menu");
 const nav=document.getElementById("nav");
 menu.addEventListener("click",()=>nav.classList.toggle("open"));
-document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
+document.querySelectorAll("nav a").forEach(a=>{
+ a.addEventListener("click",()=>nav.classList.remove("open"));
+});
 
 const observer=new IntersectionObserver(entries=>{
  entries.forEach(entry=>{
@@ -388,9 +458,10 @@ const observer=new IntersectionObserver(entries=>{
   }
  });
 },{threshold:.12});
+
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
-/* Lightweight animated background */
+/* Lightweight background stars */
 const canvas=document.getElementById("fx");
 const ctx=canvas.getContext("2d");
 let w=0,h=0,stars=[];
@@ -400,28 +471,30 @@ function resize(){
  canvas.width=w*dpr;canvas.height=h*dpr;
  canvas.style.width=w+"px";canvas.style.height=h+"px";
  ctx.setTransform(dpr,0,0,dpr,0,0);
- stars=Array.from({length:Math.min(65,Math.floor(w/7))},()=>({
+ stars=Array.from({length:Math.min(55,Math.floor(w/8))},()=>({
   x:Math.random()*w,y:Math.random()*h,
-  s:Math.random()*1.4+.3,v:Math.random()*.22+.06,
-  a:Math.random()*.6+.2
+  s:Math.random()*1.3+.3,v:Math.random()*.2+.05,
+  a:Math.random()*.55+.2
  }));
 }
 resize();
 window.addEventListener("resize",resize);
-let frame=0;
+
 function draw(){
  ctx.clearRect(0,0,w,h);
- frame++;
  for(const p of stars){
   p.y-=p.v;
   if(p.y<0){p.y=h;p.x=Math.random()*w}
-  const pulse=.65+Math.sin(frame*.02+p.x)*.25;
-  ctx.fillStyle="rgba(190,210,255,"+(p.a*pulse)+")";
-  ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="rgba(190,210,255,"+p.a+")";
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.s,0,Math.PI*2);
+  ctx.fill();
  }
  requestAnimationFrame(draw);
 }
-if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)draw();
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+ draw();
+}
 </script>
 </body>
 </html>
