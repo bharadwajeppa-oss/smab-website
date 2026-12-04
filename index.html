@@ -1,121 +1,36 @@
-!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="SMAB — building digital experiences, creative identities and technology solutions.">
-<title>SMAB | Build What's Next</title>
-<style>
-:root{--bg:#080808;--panel:#121212;--red:#ed1c24;--silver:#d9d9df;--muted:#a5a5ad;--line:rgba(255,255,255,.12)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 80% 0%,rgba(237,28,36,.16),transparent 34%),var(--bg);color:#fff;line-height:1.6}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1120px,90%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:1.65rem;font-weight:950;letter-spacing:.18em;color:#fff}
-.logo span{color:var(--red)}
-nav{display:flex;gap:25px;align-items:center}
-nav a{font-size:.86rem;color:#c9c9ce;transition:.2s}
-nav a:hover{color:#fff}
-.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 11px;border-radius:9px;font-size:1.1rem}
-.hero{min-height:650px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px;padding:85px 0 95px}
-.eyebrow{color:#ff666b;text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:800}
-h1{font-size:clamp(3.3rem,8vw,6.7rem);line-height:.96;letter-spacing:-.065em;margin:20px 0}
-h1 span{color:var(--red);text-shadow:0 0 35px rgba(237,28,36,.35)}
-.lead{max-width:570px;color:#b9b9c0;font-size:1.06rem}
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:9px;font-weight:800;font-size:.9rem;border:1px solid var(--line);transition:.2s}
-.btn.primary{background:linear-gradient(135deg,#ff343b,#b90008);border:0;box-shadow:0 10px 35px rgba(237,28,36,.25)}
-.btn:hover{transform:translateY(-3px)}
-.visual{position:relative;min-height:390px;display:grid;place-items:center}
-.orb{width:min(340px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 25%,#ff7378 0,#e51b24 18%,#69070c 48%,#13090a 72%);box-shadow:inset -25px -25px 50px rgba(0,0,0,.65),0 0 80px rgba(237,28,36,.24);position:relative;transform:rotate(-15deg)}
-.orb:before{content:"";position:absolute;inset:-24px;border:1px solid rgba(255,255,255,.18);border-radius:50%;transform:rotateX(68deg) rotateZ(-18deg)}
-.orb:after{content:"SMAB";position:absolute;inset:0;display:grid;place-items:center;font-size:3.3rem;font-weight:950;letter-spacing:.2em;text-shadow:0 5px 25px #000}
-.float{position:absolute;right:2%;bottom:8%;background:rgba(20,20,20,.82);border:1px solid var(--line);padding:13px 17px;border-radius:12px;color:#ddd;font-size:.8rem;backdrop-filter:blur(10px)}
-section{padding:85px 0}
-.section-head{max-width:650px;margin-bottom:35px}
-h2{font-size:clamp(2rem,5vw,3.3rem);letter-spacing:-.045em;line-height:1.1;margin:12px 0}
-.sub{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.card{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:16px;padding:23px;min-height:190px;transition:.25s}
-.card:hover{transform:translateY(-6px);border-color:rgba(237,28,36,.6);box-shadow:0 18px 40px rgba(0,0,0,.25)}
-.symbol{width:42px;height:42px;border-radius:12px;background:rgba(237,28,36,.13);color:#ff666b;display:grid;place-items:center;font-size:1.2rem;margin-bottom:22px}
-.card h3{font-size:1.05rem;margin-bottom:7px}
-.card p{font-size:.88rem;color:var(--muted)}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
-.about-panel{padding:30px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#171717,#0c0c0c);box-shadow:15px 18px 55px rgba(0,0,0,.28)}
-.about-panel .big{font-size:3.5rem;font-weight:950;letter-spacing:.15em;color:var(--silver)}
-.about-panel .big span{color:var(--red)}
-.pill{display:inline-block;border:1px solid rgba(237,28,36,.35);background:rgba(237,28,36,.08);color:#ff777c;border-radius:30px;padding:6px 11px;font-size:.72rem;margin:5px 5px 0 0}
-.team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.person{padding:25px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(150deg,#171717,#0b0b0b)}
-.avatar{width:55px;height:55px;border-radius:15px;background:linear-gradient(135deg,#f02b32,#65070b);display:grid;place-items:center;font-weight:900;font-size:1.2rem;margin-bottom:20px}
-.person h3{font-size:1.05rem}
-.role{color:#ff7378;font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin:4px 0 12px}
-.person p{color:var(--muted);font-size:.87rem}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.step{border-top:2px solid var(--red);padding:20px 4px}
-.step b{font-size:1.8rem;color:#ff666b}
-.step h3{margin:8px 0}
-.step p{color:var(--muted);font-size:.88rem}
-.cta{padding:42px;border-radius:20px;border:1px solid rgba(237,28,36,.3);background:radial-gradient(circle at 90% 10%,rgba(237,28,36,.22),transparent 45%),#111}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <meta name="description" content="SMAB NEXUS — Build. Deploy. Connect. A new way to bring digital ideas to life.">
-  <title>SMAB NEXUS — Build. Deploy. Connect.</title>
-  <style>
-    :root {
-      --bg: #080808;
-      --panel: #111214;
-      --panel-2: #17191d;
-      --red: #ed1c24;
-      --silver: #d9d9df;
-      --muted: #92949b;
-      --line: rgba(255,255,255,.11);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; color: #f5f5f7; background: var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -2;
-      background:
-        radial-gradient(ellipse at 78% 15%, rgba(237,28,36,.12), transparent 35%),
-        radial-gradient(ellipse at 15% 55%, rgba(180,185,198,.07), transparent 38%),
-        #080808;
-    }
-    .grid-bg {
-      position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .19;
-      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-      background-size: 54px 54px;
-      mask-image: linear-gradient(to bottom, black, transparent 85%);
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
-    header {
-      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
-      background: rgba(8,8,8,.72); border-bottom: 1px solid var(--line);
-    }
-    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: .13em; }
-    .brand-mark {
+SMAB NEXUS — Build Beyond :root{--red:#ff2638;--silver:#edf0f7;--cyan:#69e7ff;--violet:#9b7bff} *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#05060a;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden} #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-4} .bgglow{position:fixed;inset:-20%;z-index:-3;pointer-events:none;background:radial-gradient(ellipse at 20% 35%,#5a39ff25,transparent 35%),radial-gradient(ellipse at 80% 25%,#ff263833,transparent 35%),radial-gradient(ellipse at 50% 90%,#00c8ff18,transparent 40%);filter:blur(25px);animation:glow 12s ease-in-out infinite alternate} @keyframes glow{to{transform:translate3d(3%,-2%,0) scale(1.12);filter:hue-rotate(35deg) blur(35px)}} .scan{position:fixed;inset:0;z-index:-2;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 5px);opacity:.22} header{position:fixed;top:0;left:0;width:100%;z-index:10;background:#05060a55;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff18} .nav{height:74px;width:min(1240px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between} .logo{font-weight:900;letter-spacing:.16em;font-size:15px}.logo b{color:var(--red)} nav{display:flex;gap:30px}nav a{font-size:12px;color:#c8ccda;text-decoration:none;letter-spacing:.12em}nav a:hover{color:var(--cyan)} .menu{display:none;background:transparent;color:#fff;border:1px solid #ffffff35;border-radius:9px;padding:9px} .hero{min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:110px 5% 80px} .hero-content{position:relative;z-index:2;width:min(1100px,100%)} .eyebrow{color:#d4d8e4;font-size:11px;letter-spacing:.42em;text-transform:uppercase} h1{font-size:clamp(64px,12vw,170px);line-height:.82;letter-spacing:-.09em;margin:30px 0 25px;font-weight:950;text-transform:uppercase} h1 .smab{display:block;color:#f1f2f6;text-shadow:0 0 30px #ffffff20} h1 .nexus{display:block;background:linear-gradient(90deg,#ff2638,#f4f5fa 45%,#69e7ff 75%,#9b7bff);background-size:250% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:chromaflow 6s linear infinite} @keyframes chromaflow{to{background-position:250% center}} .tagline{font-size:clamp(11px,1.5vw,15px);letter-spacing:.5em;color:#c5c9d5;margin:0 0 30px} .desc{max-width:620px;margin:auto;color:#a8adbd;line-height:1.8;font-size:15px} .actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:34px} .btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 23px;border-radius:3px;text-decoration:none;font-size:11px;letter-spacing:.18em;font-weight:bold;text-transform:uppercase;transition:.25s} .btn.primary{background:var(--red);color:#fff;box-shadow:0 0 30px #ff26384c} .btn.ghost{border:1px solid #ffffff55;color:#fff;background:#ffffff08} .btn:hover{transform:translateY(-4px);box-shadow:0 10px 35px #ff26384a} .watermark{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);white-space:nowrap;pointer-events:none;opacity:.075;font-size:clamp(70px,13vw,190px);font-weight:1000;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px #fff;animation:marquee 28s linear infinite} .watermark.second{top:72%;opacity:.045;animation-direction:reverse;font-size:clamp(50px,9vw,130px)} @keyframes marquee{to{translate:-50% 0}} .orbit{position:absolute;left:50%;top:50%;width:min(80vw,850px);aspect-ratio:1;border:1px solid #ffffff18;border-radius:50%;transform:translate(-50%,-50%) rotateX(70deg);animation:orbit 24s linear infinite;pointer-events:none} .orbit:before,.orbit:after{content:"";position:absolute;inset:9%;border:1px solid #ff263855;border-radius:50%;transform:rotate(35deg)} .orbit:after{inset:19%;border-color:#69e7ff45;transform:rotate(-50deg)} @keyframes orbit{to{rotate:360deg}} .scrollhint{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.35em;color:#7e8494} .scrollhint:after{content:"";display:block;width:1px;height:35px;background:linear-gradient(var(--red),transparent);margin:12px auto 0;animation:drop 1.5s infinite} @keyframes drop{50%{transform:scaleY(.45);transform-origin:top}} section{padding:115px 5%;position:relative} .inner{width:min(1100px,100%);margin:auto} .kicker{font-size:10px;letter-spacing:.35em;color:var(--red);text-transform:uppercase} h2{font-size:clamp(35px,6vw,75px);letter-spacing:-.06em;margin:16px 0} .copy{color:#aab0c0;line-height:1.9;max-width:650px} .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:45px} .card{min-height:220px;padding:30px;border:1px solid #ffffff20;background:linear-gradient(145deg,#ffffff12,#ffffff03);position:relative;overflow:hidden;transition:.3s;transform-style:preserve-3d} .card:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ff26384c,transparent 70%);left:var(--x,50%);top:var(--y,50%);transform:translate(-50%,-50%);opacity:0;transition:.25s} .card:hover{border-color:#ff2638a0;transform:translateY(-8px);box-shadow:0 20px 60px #0009}.card:hover:before{opacity:1} .card .num{font-size:11px;color:var(--cyan);letter-spacing:.2em}.card h3{font-size:22px;margin:35px 0 12px}.card p{color:#aab0c0;font-size:13px;line-height:1.8} .marquee-band{overflow:hidden;border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18;padding:25px 0;background:#ffffff05} .marquee-track{display:flex;width:max-content;animation:marquee 22s linear infinite} .marquee-track span{font-size:clamp(28px,5vw,65px);font-weight:900;letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px #b9c0d0;padding-right:45px} .marquee-track span em{font-style:normal;color:var(--red);-webkit-text-stroke:0} .platform{border:1px solid #ffffff22;background:linear-gradient(140deg,#161824,#090a10);padding:35px;box-shadow:0 30px 100px #0009} .dashhead{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid #ffffff1a;padding-bottom:20px}.dashhead strong{letter-spacing:.2em}.live{font-size:10px;color:#7dffbf;letter-spacing:.15em} .dashgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px} .tile{background:#ffffff08;border:1px solid #ffffff15;padding:22px;min-height:105px}.tile small{color:#8d94a6;letter-spacing:.1em}.tile b{display:block;font-size:20px;margin-top:13px} .contact{text-align:center;padding:100px 20px;background:radial-gradient(ellipse at 50% 100%,#ff26382b,transparent 65%)} footer{padding:25px 5%;border-top:1px solid #ffffff18;color:#81889a;font-size:10px;letter-spacing:.15em}.foot{width:min(1100px,100%);margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap} .reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}.reveal.show{opacity:1;transform:none} @media(max-width:700px){nav{display:none;position:absolute;top:74px;left:0;width:100%;padding:20px 5%;background:#080910;flex-direction:column}.menu{display:block}.nav.open nav{display:flex}.hero{min-height:94svh}.features{grid-template-columns:1fr}.dashgrid{grid-template-columns:1fr}.platform{padding:20px}.watermark{top:42%}section{padding:85px 5%}} @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}} 
+SMAB NEXUSVISIONCAPABILITIESPLATFORMCONTACT☰
+SMAB NEXUS · SMAB NEXUS · SMAB NEXUS ·
+BUILD WHAT'S NEXT · BUILD WHAT'S NEXT ·
+THE NEXT DIGITAL FRONTIER
+SMABNEXUS
+BUILD. DEPLOY. CONNECT.
+A new universe for digital ideas. Explore the vision of a platform designed to help creators build, launch and move forward.
+ENTER THE NEXUS ↗EXPLORE PLATFORM
+SCROLL TO EXPLORE
+SMAB NEXUS · BUILD BEYOND · SMAB NEXUS · BUILD BEYOND · SMAB NEXUS · BUILD BEYOND · 
+01 / THE VISION
+Ideas move the future.
+SMAB NEXUS is our early-stage vision for a connected digital platform. We are starting with a bold identity and a working website concept, then learning and building the real tools step by step.
+02 / WHAT WE'RE EXPLORING
+One vision.
+Many possibilities.
+The direction of NEXUS is shaped around three simple ideas.
+01 — CREATE
+Build freely
+A focused workspace for turning creative ideas into digital projects.
+02 — LAUNCH
+Deploy clearly
+A guided path toward publishing websites and sharing them with the world.
+03 — GROW
+Connect everything
+Bring projects, tools and future possibilities into one evolving place.
+
       width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid rgba(237,28,36,.7);
       color: var(--silver); font-size: 13px; transform: skew(-8deg); box-shadow: 0 0 22px rgba(237,28,36,.13);
     }
     .brand span:last-child { color: var(--red); }
-    .links { display: flex; align-items: center; gap: 28px; color: #b9bbc1; font-size: 13px; }
-    .links a:hover { color: white; }
+
     .nav-cta, .primary, .secondary {
       border-radius: 999px; padding: 12px 19px; font-size: 13px; font-weight: 750; cursor: pointer;
       transition: transform .25s, box-shadow .25s, background .25s;
@@ -219,8 +134,7 @@ h2{font-size:clamp(2rem,5vw,3.3rem);letter-spacing:-.045em;line-height:1.1;margi
   <header>
     <div class="wrap nav">
       <a class="brand" href="#home" aria-label="SMAB NEXUS home"><span class="brand-mark">SN</span><span>SMAB <span>NEXUS</span></span></a>
-      <nav class="links" id="navLinks">
-        <a href="#vision">Vision</a><a href="#features">Explore</a><a href="#preview">Platform</a><a href="#contact">Contact</a>
+      <nav class        <a href="#vision">Vision</a><a href="#features">Explore</a><a href="#preview">Platform</a><a href="#contact">Contact</a>
       </nav>
       <a class="nav-cta" href="#preview">Explore concept ↗</a>
 
@@ -552,3 +466,4 @@ draw();
 </body>
 </html>
 
+="links" id="navLinks">
