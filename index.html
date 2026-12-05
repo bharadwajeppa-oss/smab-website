@@ -11,9 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sora:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#060912; --ink:#eaeef8; --mute:#a3aec7; --line:rgba(255,255,255,.12);
-  --blue:#6ea8ff; --violet:#a78bfa; --spark:#ffc46b;
-  --glass:rgba(255,255,255,.045);
+  --bg:#ffffff;
+  --ink:#252525;
+  --mute:#77736b;
+  --line:rgba(160,125,45,.22);
+  --blue:#c9a34a;
+  --violet:#e8d49b;
+  --spark:#b68b2d;
+  --glass:rgba(255,255,255,.78);
   --display:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
   --body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
@@ -30,7 +35,12 @@ main,header,footer{position:relative;z-index:2}
 
 /* nav */
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
-header.solid{background:rgba(6,9,18,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+header.solid{
+  background:rgba(255,255,255,.82);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-color:var(--line);
+}backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 .nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between}
 .logo{font:800 1.35rem var(--display);letter-spacing:.04em}
 .nav ul{display:flex;gap:6px;list-style:none}
@@ -330,14 +340,17 @@ function build() {
     stars.push({ x: nx, y: ny, z, r: .3 + z * 1.1, sp: .6 + Math.random() * 2, ph: Math.random() * 6.28, c: tint });
   }
   blobs = [
-    { x: .2, y: .25, r: .55, h: 225, a: .2, vx: .00002 }, { x: .8, y: .45, r: .5, h: 275, a: .17, vx: -.000015 },
-    { x: .45, y: .8, r: .6, h: 200, a: .13, vx: .00001 }, { x: .9, y: .05, r: .35, h: 20, a: .07, vx: -.00002 }
-  ];
-}
+  { x:.2, y:.25, r:.55, h:43, a:.15, vx:.00002 },
+  { x:.8, y:.45, r:.5, h:48, a:.13, vx:-.000015 },
+  { x:.45, y:.8, r:.6, h:38, a:.12, vx:.00001 },
+  { x:.9, y:.05, r:.35, h:52, a:.09, vx:-.00002 }
+];
 
 function sky(t) {
   const gr = x.createLinearGradient(0, 0, 0, H);
-  gr.addColorStop(0, '#02040b'); gr.addColorStop(.55, '#08101f'); gr.addColorStop(1, '#140e2a');
+gr.addColorStop(0, '#ffffff');
+gr.addColorStop(.55, '#fffdf8');
+gr.addColorStop(1, '#f5edda');
   x.globalCompositeOperation = 'source-over'; x.fillStyle = gr; x.fillRect(0, 0, W, H);
   x.globalCompositeOperation = 'lighter';
   /* milky way glow */
@@ -391,7 +404,7 @@ function fxDraw() {
   for (let i = R.length - 1; i >= 0; i--) {
     const r = R[i]; r.r += 2; r.l -= .045;
     if (r.l <= 0) { R.splice(i, 1); continue; }
-    g.strokeStyle = `rgba(255,196,107,${r.l * .7})`; g.lineWidth = 2; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 6.283); g.stroke();
+    g.strokeStyle = `rgba(190,145,48,${r.l * .65})`; g.lineWidth = 2; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 6.283); g.stroke();
   }
 }
 
