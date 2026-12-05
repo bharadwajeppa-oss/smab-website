@@ -389,7 +389,7 @@ function fxDraw() {
     g.fillStyle = `hsla(${p.h},100%,66%,${p.l})`; g.beginPath(); g.arc(p.x, p.y, p.r * p.l + .4, 0, 6.283); g.fill();
   }
   for (let i = R.length - 1; i >= 0; i--) {
-    const r = R[i]; r.r += 4.5; r.l -= .025;
+    const r = R[i]; r.r += 2; r.l -= .045;
     if (r.l <= 0) { R.splice(i, 1); continue; }
     g.strokeStyle = `rgba(255,196,107,${r.l * .7})`; g.lineWidth = 2; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 6.283); g.stroke();
   }
@@ -400,7 +400,7 @@ const mags = $$('.mag');
 addEventListener('pointermove', e => {
   tx = (e.clientX / W - .5) * 2; ty = (e.clientY / H - .5) * 2;
   if (RM) return;
-  if (e.pointerType !== 'mouse' || e.buttons || true) spawn(e.clientX, e.clientY, e.pointerType === 'mouse' ? 1 : 2, .7, .8);
+if (e.pointerType === 'touch' || e.pointerType === 'pen') spawn(e.clientX, e.clientY, 1, .35, .4);
   if (FINE) mags.forEach(m => {
     const r = m.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
     if (Math.hypot(dx, dy) < 110) m.style.transform = `translate(${dx * .25}px,${dy * .35}px)`; else m.style.transform = '';
@@ -408,7 +408,8 @@ addEventListener('pointermove', e => {
 }, { passive: true });
 addEventListener('pointerdown', e => {
   if (RM) return;
-  spawn(e.clientX, e.clientY, 30, 5.5, 1.1); R.push({ x: e.clientX, y: e.clientY, r: 4, l: 1 });
+  spawn(e.clientX, e.clientY, 8, 2, 0.55);
+R.push({ x: e.clientX, y: e.clientY, r: 2, l: 0.45 });
 }, { passive: true });
 addEventListener('deviceorientation', e => {
   if (e.gamma == null) return;
